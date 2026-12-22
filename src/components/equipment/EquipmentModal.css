@@ -1,0 +1,113 @@
+.equipment-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: rgb(0 0 0 / 0.72);
+}
+
+.equipment {
+  position: relative;
+  width: min(52rem, 100%);
+  margin-block: auto;
+  padding: 1.75rem 1.35rem 1.4rem;
+  border: 1px solid rgb(0 188 235 / 0.45);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(80% 40% at 50% 0%, rgb(0 188 235 / 0.14), transparent 55%),
+    linear-gradient(180deg, #101820, #080b0f 42%);
+  box-shadow: 0 0 42px rgb(0 188 235 / 0.16), var(--shadow-card);
+}
+
+.equipment__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.equipment__title {
+  margin: 0;
+  padding-right: 2.4rem;
+  color: var(--color-text);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.equipment__title:focus {
+  outline: none;
+}
+
+.equipment__intro {
+  margin: 0.75rem 0 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.equipment__groups {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipment__groups > li {
+  padding: 0.95rem 1rem 1rem;
+  border: 1px solid rgb(0 188 235 / 0.35);
+  border-radius: 0.85rem;
+  background: rgb(8 14 22 / 0.72);
+}
+
+.equipment__groups > li > svg {
+  color: var(--color-primary);
+}
+
+.equipment__groups h3 {
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.equipment__groups ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.equipment__groups ul li::marker {
+  color: var(--color-primary);
+}
+
+.equipment__groups ul li + li {
+  margin-top: 0.15rem;
+}
+
+@media (min-width: 48rem) {
+  .equipment {
+    padding: 1.85rem 1.6rem 1.5rem;
+  }
+
+  .equipment__groups {
+    grid-template-columns: 1fr 1fr;
+  }
+}

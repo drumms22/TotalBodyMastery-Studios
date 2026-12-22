@@ -1,0 +1,189 @@
+.experience-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: rgb(0 0 0 / 0.72);
+}
+
+.experience {
+  position: relative;
+  width: min(68rem, 100%);
+  margin-block: auto;
+  padding: 1.75rem 1.35rem 1.4rem;
+  border: 1px solid rgb(0 188 235 / 0.45);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(80% 40% at 50% 0%, rgb(0 188 235 / 0.14), transparent 55%),
+    linear-gradient(180deg, #101820, #080b0f 42%);
+  box-shadow: 0 0 42px rgb(0 188 235 / 0.16), var(--shadow-card);
+}
+
+.experience__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.experience__title {
+  margin: 0;
+  padding-inline: 2rem;
+  color: var(--color-text);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.experience__title:focus {
+  outline: none;
+}
+
+.experience__title span {
+  color: var(--color-primary);
+}
+
+.experience__subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--color-silver);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.experience__steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience__step {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "icon num"
+    "copy copy"
+    "rule rule";
+  align-content: start;
+  min-height: 100%;
+  padding: 0.95rem 1rem 0.9rem;
+  border: 1px solid rgb(0 188 235 / 0.45);
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(180deg, rgb(0 188 235 / 0.07), transparent 48%),
+    var(--color-surface);
+}
+
+.experience__step svg {
+  grid-area: icon;
+  color: var(--color-primary);
+}
+
+.experience__num {
+  grid-area: num;
+  justify-self: end;
+  color: var(--color-primary);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.experience__copy {
+  grid-area: copy;
+  margin-top: 0.85rem;
+}
+
+.experience__step h3 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.experience__step p {
+  margin-top: 0.35rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.experience__rule {
+  grid-area: rule;
+  height: 2px;
+  margin-top: 1rem;
+  background: #3ee0ff;
+  box-shadow: 0 0 8px rgb(0 200 240 / 0.65);
+}
+
+.experience__step--wide {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icon copy num";
+  align-items: center;
+  column-gap: 0.85rem;
+}
+
+.experience__step--wide .experience__copy {
+  margin-top: 0;
+}
+
+.experience__footer {
+  position: relative;
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  text-align: center;
+}
+
+.experience__footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: #3ee0ff;
+  box-shadow: 0 0 12px rgb(0 200 240 / 0.65);
+}
+
+.experience__closing {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 800;
+}
+
+.experience__closing em {
+  color: var(--color-primary);
+  font-style: italic;
+}
+
+.experience__note {
+  margin: 0.4rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 48rem) {
+  .experience {
+    padding: 1.85rem 1.6rem 1.5rem;
+  }
+
+  .experience__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .experience__step--wide {
+    grid-column: 1 / -1;
+  }
+}
